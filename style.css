@@ -6,7 +6,6 @@
 
 :root {
   --deep-space: #101827;
-  --deep-blue: #18243A;
 
   --academic: #91D9CC;
   --professional: #C1A5E8;
@@ -380,11 +379,6 @@ body {
   font-weight: 600;
 }
 
-.research-entry ol {
-  margin-top: 3px;
-  padding-left: 17px;
-}
-
 
 /* =========================================
    RESOURCE LINKS
@@ -406,8 +400,7 @@ body {
 }
 
 .resource-links a:hover,
-.research-entry a:hover,
-.contact-info a:hover {
+.research-entry a:hover {
   color: white;
 }
 
@@ -487,8 +480,7 @@ body {
   margin-bottom: 2px;
 }
 
-.project-title-line a,
-.project-title {
+.project-title-line a {
   color: var(--text-main);
   font-size: 0.77rem;
   font-weight: 600;
@@ -512,16 +504,6 @@ body {
   margin-top: 4px;
 }
 
-.project-status {
-  display: inline-block;
-  margin-left: 7px;
-
-  color: var(--stellar-gold);
-  font-size: 0.57rem;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-
 
 /* =========================================
    ACCESSIBILITY
@@ -538,7 +520,7 @@ button:focus-visible {
    RESPONSIVE
    ========================================= */
 
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
 
   .cv-container {
     width: calc(100% - 28px);
@@ -548,10 +530,6 @@ button:focus-visible {
   .profile-header {
     flex-direction: column;
     gap: 12px;
-  }
-
-  .contact-info {
-    justify-content: flex-start;
   }
 
   .export-control {
@@ -611,14 +589,15 @@ button:focus-visible {
 
 @page {
   size: A4 portrait;
-  margin: 9mm 10mm;
+  margin: 14mm 15mm;
+  background: #101827; /* same as --deep-space: fills the page margins */
 }
 
 @media print {
 
   html,
   body {
-    width: 210mm;
+    width: auto;
     background: var(--deep-space) !important;
 
     print-color-adjust: exact;
@@ -639,28 +618,14 @@ button:focus-visible {
     display: none !important;
   }
 
-  .profile-section,
-  .journey-section {
-    break-inside: auto;
-  }
-
   .timeline-item {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .timeline-content {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
   .project-entry {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  a {
-    text-decoration: none;
   }
 
 }
@@ -691,4 +656,78 @@ button:focus-visible {
 .module-divider {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   margin: 10px 0;
+}
+
+/* =========================================
+   MASTER'S DISSERTATION: TWO PHASES
+   ========================================= */
+
+.dissertation-phases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.phase-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 9px 11px 10px;
+  border: 1px solid;
+  border-radius: 4px;
+
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.phase-theory {
+  border-color: rgba(145, 217, 204, 0.3);
+  background: rgba(145, 217, 204, 0.05);
+}
+
+.phase-computational {
+  border-color: rgba(231, 201, 145, 0.3);
+  background: rgba(231, 201, 145, 0.05);
+}
+
+.phase-card .phase-label {
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.phase-theory .phase-label {
+  color: var(--academic);
+}
+
+.phase-computational .phase-label {
+  color: var(--stellar-gold);
+}
+
+.phase-title {
+  margin-top: 1px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.phase-card ul {
+  margin: 5px 0 8px;
+  padding-left: 16px;
+}
+
+.phase-card li {
+  margin-bottom: 0;
+}
+
+.phase-card .phase-link {
+  margin-top: auto; /* colour and underline come from .research-entry a */
+}
+
+@media screen and (max-width: 700px) {
+  .dissertation-phases {
+    grid-template-columns: 1fr;
+  }
 }
