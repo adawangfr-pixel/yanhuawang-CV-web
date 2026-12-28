@@ -243,10 +243,6 @@
 
   /* ---------- Research and course projects ---------- */
 
-  .research-entry {
-    margin-top: 3pt;
-  }
-
   .research-entry > p {
     break-after: avoid;
   }
@@ -263,7 +259,6 @@
   .phase-card {
     display: grid;
     grid-template-columns: 1fr auto;
-    margin: 2pt 0 0 10pt;
   }
 
   .phase-card > * {
@@ -293,29 +288,64 @@
   }
 
 
-  /* MIAGE projects: indented side block, set apart from the degree itself */
-  .module-divider + .research-details,
-  .module-divider ~ .skills {
-    margin-left: 20pt;
-    padding-left: 8pt;
+  /* Dissertation and projects: indented side block, set apart from the degree itself */
+  .research-details {
+    display: contents;
+  }
+
+  .research-entry,
+  .research-details ~ .skills {
+    grid-column: 1 / 3;
+    margin: 0 0 0 20pt;
+    padding: 2pt 0 0 8pt;
     border-left: 1pt solid #999;
     font-size: 9pt;
   }
 
-  .module-divider + .research-details {
+  .research-entry ul {
+    padding-left: 12pt;
+  }
+
+  /* An entry that only holds a transcript link goes to the right of the course list */
+  .research-entry:has(> a:only-child) {
+    grid-column: 2;
+    align-self: end;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+  }
+
+  .timeline-content > ul:has(+ .research-details) {
+    grid-column: 1;
+  }
+
+  .module-divider + .research-details > .research-entry:first-child,
+  .research-entry:has(> a:only-child) + .research-entry {
     margin-top: 3pt;
   }
 
-  .module-divider ~ .skills {
+  /* The dissertation can run over two pages, so each of its parts draws its own
+     line. Otherwise the line would continue into the blank space at the page end. */
+  .research-entry:has(.phase-card) {
+    padding: 0;
+    border: 0;
+  }
+
+  .research-entry:has(.phase-card) > strong,
+  .research-entry:has(.phase-card) > p,
+  .research-entry .phase-card {
+    margin: 0;
+    padding-left: 8pt;
+    border-left: 1pt solid #999;
+  }
+
+  .research-entry:has(.phase-card) > strong {
     padding-top: 2pt;
   }
 
-  .module-divider + .research-details > .research-entry:first-child {
-    margin-top: 0;
-  }
-
-  .module-divider + .research-details ul {
-    padding-left: 12pt;
+  .research-entry .phase-card {
+    padding: 2pt 0 0 14pt;
   }
 
 
