@@ -520,7 +520,7 @@ button:focus-visible {
    RESPONSIVE
    ========================================= */
 
-@media screen and (max-width: 700px) {
+@media (max-width: 700px) {
 
   .cv-container {
     width: calc(100% - 28px);
@@ -584,53 +584,6 @@ button:focus-visible {
 
 
 /* =========================================
-   A4 PDF EXPORT
-   ========================================= */
-
-@page {
-  size: A4 portrait;
-  margin: 14mm 15mm;
-  background: #101827; /* same as --deep-space: fills the page margins */
-}
-
-@media print {
-
-  html,
-  body {
-    width: auto;
-    background: var(--deep-space) !important;
-
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
-  body {
-    font-size: 9.5pt;
-  }
-
-  .cv-container {
-    width: 100%;
-    max-width: none;
-    padding: 0;
-  }
-
-  .export-control {
-    display: none !important;
-  }
-
-  .timeline-item {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .project-entry {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-}
-
-/* =========================================
    point format
    ========================================= */
 
@@ -677,9 +630,6 @@ button:focus-visible {
   padding: 9px 11px 10px;
   border: 1px solid;
   border-radius: 4px;
-
-  break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 .phase-theory {
@@ -726,7 +676,7 @@ button:focus-visible {
   margin-top: auto; /* colour and underline come from .research-entry a */
 }
 
-@media screen and (max-width: 700px) {
+@media (max-width: 700px) {
   .dissertation-phases {
     grid-template-columns: 1fr;
   }
