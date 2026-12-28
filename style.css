@@ -1,351 +1,683 @@
+
 /* =========================================
-   PDF EXPORT: LaTeX-STYLE ACADEMIC CV
-   Only affects printing. The website design is in style.css.
+   ACADEMIC RESEARCH CV
+   Compact A4 Edition
    ========================================= */
 
-@font-face {
-  font-family: "Latin Modern";
-  src: url("fonts/lmroman10-regular.woff2") format("woff2");
+:root {
+  --deep-space: #101827;
+
+  --academic: #91D9CC;
+  --professional: #C1A5E8;
+  --stellar-gold: #E7C991;
+
+  --text-main: #E8EDF5;
+  --text-secondary: #A2B0C2;
+
+  --orbit-line: rgba(170, 197, 230, 0.28);
+
+  --academic-overlay: rgba(145, 217, 204, 0.11);
+  --professional-overlay: rgba(193, 165, 232, 0.11);
+  --independent-overlay: rgba(231, 201, 145, 0.06);
 }
 
-@font-face {
-  font-family: "Latin Modern";
-  font-weight: 700;
-  src: url("fonts/lmroman10-bold.woff2") format("woff2");
+
+/* =========================================
+   GLOBAL
+   ========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@font-face {
-  font-family: "Latin Modern";
-  font-style: italic;
-  src: url("fonts/lmroman10-italic.woff2") format("woff2");
+html {
+  scroll-behavior: smooth;
 }
 
-@font-face {
-  font-family: "Latin Modern Caps";
-  src: url("fonts/lmromancaps10-regular.woff2") format("woff2");
+body {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 10%,
+      rgba(91, 131, 171, 0.12),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 88% 40%,
+      rgba(116, 87, 155, 0.09),
+      transparent 38%
+    ),
+    var(--deep-space);
+
+  color: var(--text-main);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
-@page {
-  size: A4 portrait;
-  margin: 14mm 15mm;
+.cv-container {
+  width: min(100% - 44px, 1050px);
+  margin: 0 auto;
+  padding: 22px 0 32px;
 }
 
-@media print {
 
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* =========================================
+   PERSONAL HEADER
+   Left: personal information
+   Right: Export PDF only
+   ========================================= */
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+  padding: 8px 0 15px;
+  border-bottom: 1px solid var(--orbit-line);
+}
+
+.personal-info {
+  min-width: 0;
+}
+
+.personal-info h1 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.identity-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  margin-bottom: 8px;
+}
+
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 13px;
+
+  color: var(--text-secondary);
+  font-size: 0.71rem;
+}
+
+.contact-info a {
+  color: var(--stellar-gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(231, 201, 145, 0.3);
+}
+
+.contact-info a:hover {
+  color: white;
+}
+
+
+/* =========================================
+   EXPORT PDF
+   ========================================= */
+
+.export-control {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.export-control button {
+  padding: 6px 12px;
+
+  border: 1px solid rgba(231, 201, 145, 0.5);
+  border-radius: 4px;
+
+  background: transparent;
+  color: var(--stellar-gold);
+
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.export-control button:hover {
+  background: rgba(231, 201, 145, 0.08);
+}
+
+
+/* =========================================
+   SECTION 01
+   ACADEMIC PROFILE & RESEARCH DIRECTION
+   ========================================= */
+
+.profile-section {
+  padding: 17px 0 20px;
+  border-bottom: 1px solid var(--orbit-line);
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.profile-columns h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.profile-columns p {
+  color: var(--text-secondary);
+  font-size: 0.77rem;
+  line-height: 1.6;
+}
+
+.profile-columns p + p {
+  margin-top: 7px;
+}
+
+.research-direction {
+  padding-left: 21px;
+  border-left: 1px solid var(--orbit-line);
+}
+
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+
+/* =========================================
+   SECTION 02
+   ACADEMIC & PROFESSIONAL TIMELINE
+   ========================================= */
+
+.journey-section {
+  padding: 22px 0 15px;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.section-heading p {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 0.71rem;
+}
+
+
+/* =========================================
+   CONTINUOUS TIMELINE
+   ========================================= */
+
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+
+  left: 133px;
+  top: 5px;
+  bottom: 8px;
+
+  width: 1px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(145, 217, 204, 0.65),
+    rgba(193, 165, 232, 0.65),
+    rgba(145, 217, 204, 0.65),
+    rgba(231, 201, 145, 0.35)
+  );
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 113px 40px minmax(0, 1fr);
+
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.timeline-date {
+  grid-column: 1;
+  grid-row: 1;
+
+  padding-top: 10px;
+  padding-right: 4px;
+
+  text-align: right;
+  color: var(--text-secondary);
+
+  font-size: 0.67rem;
+  line-height: 1.4;
+}
+
+.timeline-node {
+  grid-column: 2;
+  grid-row: 1;
+
+  justify-self: center;
+  margin-top: 14px;
+
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: #DCE7EF;
+  border: 1px solid rgba(255,255,255,0.6);
+
+  box-shadow: 0 0 7px rgba(220, 231, 239, 0.3);
+
+  z-index: 1;
+}
+
+
+/* =========================================
+   TIMELINE CONTENT
+   Transparent color overlays
+   ========================================= */
+
+.timeline-content {
+  grid-column: 3;
+  grid-row: 1;
+
+  min-width: 0;
+  padding: 8px 12px 9px;
+
+  border-radius: 4px;
+}
+
+.timeline-item.academic .timeline-content {
+  background: var(--academic-overlay);
+}
+
+.timeline-item.professional .timeline-content {
+  background: var(--professional-overlay);
+}
+
+.timeline-item.independent .timeline-content {
+  background: var(--independent-overlay);
+}
+
+
+/* =========================================
+   TIMELINE TYPOGRAPHY
+   ========================================= */
+
+.category {
+  display: block;
+  margin-bottom: 2px;
+
+  color: var(--text-secondary);
+  font-size: 0.59rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+.timeline-content h3 {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 1px;
+}
+
+.timeline-content h4 {
+  font-size: 0.71rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.timeline-content p,
+.timeline-content li {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.timeline-content li + li {
+  margin-top: 2px;
+}
+
+
+/* =========================================
+   RESEARCH DETAILS
+   ========================================= */
+
+.research-details {
+  margin-top: 6px;
+}
+
+.research-entry {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(220, 231, 239, 0.12);
+}
+
+.research-entry strong {
+  display: block;
+  margin-bottom: 2px;
+
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   RESOURCE LINKS
+   ========================================= */
+
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.resource-links a,
+.research-entry a {
+  color: var(--stellar-gold);
+  font-size: 0.68rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(231, 201, 145, 0.3);
+}
+
+.resource-links a:hover,
+.research-entry a:hover {
+  color: white;
+}
+
+
+/* =========================================
+   SKILL CATEGORIES
+   ========================================= */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.skill {
+  display: inline-block;
+  padding: 2px 6px;
+
+  border-radius: 3px;
+  font-size: 0.61rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Language and linguistics */
+
+.skill.language {
+  color: var(--academic);
+  border: 1px solid rgba(145, 217, 204, 0.38);
+  background: rgba(145, 217, 204, 0.06);
+}
+
+/* Informatique and technical skills */
+
+.skill.informatique {
+  color: var(--stellar-gold);
+  border: 1px solid rgba(231, 201, 145, 0.38);
+  background: rgba(231, 201, 145, 0.06);
+}
+
+/* Management and coordination */
+
+.skill.management {
+  color: var(--professional);
+  border: 1px solid rgba(193, 165, 232, 0.38);
+  background: rgba(193, 165, 232, 0.06);
+}
+
+
+/* =========================================
+   INDEPENDENT PROJECTS
+   ========================================= */
+
+.project-collection {
+  padding: 9px 13px 11px;
+}
+
+.project-category {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(220, 231, 239, 0.15);
+}
+
+.project-category-title {
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.project-entry {
+  margin-top: 5px;
+}
+
+.project-title-line {
+  margin-bottom: 2px;
+}
+
+.project-title-line a {
+  color: var(--text-main);
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.project-title-line a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(231, 201, 145, 0.4);
+}
+
+.project-title-line a:hover {
+  color: var(--stellar-gold);
+}
+
+.project-entry p {
+  font-size: 0.71rem;
+  line-height: 1.45;
+}
+
+.project-entry .skills {
+  margin-top: 4px;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--stellar-gold);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .cv-container {
+    width: calc(100% - 28px);
+    padding-top: 16px;
   }
-
-  body {
-    background: #fff;
-    color: #000;
-    font: 9.5pt/1.2 "Latin Modern", "Latin Modern Roman", "Times New Roman", serif;
-  }
-
-  h1, h2, h3, h4, h5, strong {
-    font-size: inherit;
-    font-weight: 700;
-    break-after: avoid;
-  }
-
-  p, li {
-    orphans: 2;
-    widows: 2;
-  }
-
-  a {
-    color: #0000e6;
-    text-decoration: underline;
-    text-decoration-thickness: 0.4pt;
-    text-underline-offset: 1.5pt;
-    white-space: nowrap;
-  }
-
-  /* Website-only elements, and links whose address is not filled in yet */
-  .export-control,
-  .web-only,
-  .timeline-node,
-  .category,
-  .interest-tags,
-  .section-heading,
-  .module-divider,
-  a[href^="YOUR_"] {
-    display: none;
-  }
-
-
-  /* ---------- Header ---------- */
 
   .profile-header {
-    text-align: center;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .profile-header h1 {
-    font-size: 21pt;
-    line-height: 1.2;
+  .export-control {
+    justify-content: flex-start;
   }
 
-  .contact-info {
-    display: flex;
-    justify-content: center;
+  .profile-columns {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 
-  .contact-info > * + * {
-    margin-left: 5pt;
-    padding-left: 5pt;
-    background: linear-gradient(#000, #000) left center / 0.5pt 8pt no-repeat;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+  .research-direction {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 12px;
+    border-top: 1px solid var(--orbit-line);
   }
 
-  .contact-info a[data-print] {
-    font-size: 0;
+  .timeline::before {
+    left: 5px;
   }
 
-  .contact-info a[data-print]::after {
-    content: attr(data-print);
-    font-size: 9.5pt;
-  }
-
-
-  /* ---------- Section headings ---------- */
-
-  .profile-columns h2,
-  .timeline-item::before {
-    font: 13pt/1.25 "Latin Modern Caps", "Latin Modern Roman Caps", "Times New Roman", serif;
-  }
-
-  .profile-columns h2,
-  .timeline-item:not(:has(~ .academic)).academic::before,
-  .timeline-item:not(:has(~ .professional)).professional::before,
-  .timeline-item:not(:has(~ .independent)).independent::before {
-    margin: 8pt 0 4pt;
-    border-bottom: 0.5pt solid #000;
-  }
-
-  .timeline-item:not(:has(~ .academic)).academic::before {
-    content: "Education & Research";
-  }
-
-  .timeline-item:not(:has(~ .professional)).professional::before {
-    content: "Professional Experience";
-  }
-
-  .timeline-item:not(:has(~ .independent)).independent::before {
-    content: "Selected Works";
-  }
-
-  .profile-columns p + p {
-    margin-top: 3pt;
-  }
-
-
-  /* ---------- Entries: grouped by type, most recent first ---------- */
-
-  .timeline {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-
-  .academic     { order: 3; }
-  .professional { order: 2; }
-  .independent  { order: 1; }
-
-  /* Row 1: section heading · Row 2: institution, place · Row 3: title, date */
   .timeline-item {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    padding-bottom: 5pt;
-  }
-
-  .timeline-item::before {
-    content: "";
-    grid-area: 1 / 1 / 2 / 3;
-  }
-
-  .timeline-content {
-    display: contents;
-  }
-
-  .timeline-content > * {
-    grid-column: 1 / 3;
-    margin-left: 6pt;
-  }
-
-  .timeline-content > h4 {
-    grid-row: 2;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10pt;
-  }
-
-  .place {
-    font-weight: 400;
-  }
-
-  .timeline-content > h3 {
-    grid-area: 3 / 1;
-    font-weight: 400;
-    font-style: italic;
+    grid-template-columns: 20px minmax(0, 1fr);
+    row-gap: 3px;
+    padding-bottom: 12px;
   }
 
   .timeline-date {
-    grid-area: 3 / 2;
-    text-align: right;
-    font-style: italic;
-  }
-
-  .timeline-content ul {
-    padding-left: 20pt;
-  }
-
-  .timeline-content li {
-    padding-left: 1pt;
-  }
-
-  .professional,
-  .independent,
-  .phase-card {
-    break-inside: avoid;
-  }
-
-  .resource-links a + a {
-    margin-left: 8pt;
-  }
-
-  /* Skill tags become one plain line */
-  .skills::before {
-    content: "Skills: ";
-    font-style: italic;
-  }
-
-  .skill:not(:last-child)::after {
-    content: ",";
-  }
-
-  /* Skills on the left, document link on the right of the same line */
-  .timeline-content > .skills {
-    grid-column: 1;
-  }
-
-  .timeline-content > .resource-links {
     grid-column: 2;
-    align-self: end;
-    text-align: right;
+    grid-row: 1;
+
+    padding: 0 0 3px 2px;
+    text-align: left;
   }
 
-  .timeline-content > ul:has(+ .resource-links) {
+  .timeline-node {
     grid-column: 1;
-  }
+    grid-row: 1 / span 2;
 
-
-  /* ---------- Research and course projects ---------- */
-
-  .research-entry {
-    margin-top: 3pt;
-  }
-
-  .research-entry > p {
-    break-after: avoid;
-  }
-
-  /* Keep a project's link on the same line as its description */
-  .research-entry > p:has(+ a) {
-    display: inline;
-  }
-
-  .research-entry > strong {
-    display: block;
-  }
-
-  .phase-card {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    margin: 2pt 0 0 10pt;
-  }
-
-  .phase-card > * {
-    grid-column: 1 / 3;
     justify-self: start;
+    margin-top: 4px;
   }
 
-  .phase-card .phase-title {
-    grid-area: 1 / 1;
-    font-weight: 400;
-    font-style: italic;
+  .timeline-content {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 8px 10px;
   }
 
-  .phase-card .phase-label {
-    grid-area: 1 / 2;
-    justify-self: end;
-    font-size: 8.5pt;
+}
+
+
+/* =========================================
+   point format
+   ========================================= */
+
+.timeline-content ul {
+  padding-left: 20px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  list-style-type: disc;
+}
+
+.timeline-content li {
+  padding-left: 2px;
+  margin-bottom: 4px;
+}
+
+/* Remove the divider above Master's Transcript */
+.research-details > .research-entry:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* Divider between academic coursework and projects */
+.module-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 10px 0;
+}
+
+/* =========================================
+   MASTER'S DISSERTATION: TWO PHASES
+   ========================================= */
+
+.dissertation-phases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.phase-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 9px 11px 10px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+.phase-theory {
+  border-color: rgba(145, 217, 204, 0.3);
+  background: rgba(145, 217, 204, 0.05);
+}
+
+.phase-computational {
+  border-color: rgba(231, 201, 145, 0.3);
+  background: rgba(231, 201, 145, 0.05);
+}
+
+.phase-card .phase-label {
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.phase-theory .phase-label {
+  color: var(--academic);
+}
+
+.phase-computational .phase-label {
+  color: var(--stellar-gold);
+}
+
+.phase-title {
+  margin-top: 1px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.phase-card ul {
+  margin: 5px 0 8px;
+  padding-left: 16px;
+}
+
+.phase-card li {
+  margin-bottom: 0;
+}
+
+.phase-card .phase-link {
+  margin-top: auto; /* colour and underline come from .research-entry a */
+}
+
+@media (max-width: 700px) {
+  .dissertation-phases {
+    grid-template-columns: 1fr;
   }
-
-  .phase-card > ul {
-    grid-area: 2 / 1;
-  }
-
-  .phase-card .phase-link {
-    grid-area: 2 / 2;
-    place-self: end;
-  }
-
-
-  /* MIAGE projects: indented side block, set apart from the degree itself */
-  .module-divider + .research-details,
-  .module-divider ~ .skills {
-    margin-left: 20pt;
-    padding-left: 8pt;
-    border-left: 1pt solid #999;
-    font-size: 9pt;
-  }
-
-  .module-divider + .research-details {
-    margin-top: 3pt;
-  }
-
-  .module-divider ~ .skills {
-    padding-top: 2pt;
-  }
-
-  .module-divider + .research-details > .research-entry:first-child {
-    margin-top: 0;
-  }
-
-  .module-divider + .research-details ul {
-    padding-left: 12pt;
-  }
-
-
-  /* ---------- Selected works ---------- */
-
-  .independent .timeline-date,
-  .independent h3 {
-    display: none;
-  }
-
-  /* Row 1: category on the left, linked project title on the right */
-  .project-category {
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-
-  .project-category + .project-category {
-    margin-top: 4pt;
-  }
-
-  .project-entry {
-    display: contents;
-  }
-
-  .project-entry > * {
-    grid-column: 1 / 3;
-  }
-
-  .project-entry > .project-title-line {
-    grid-area: 1 / 2;
-  }
-
 }

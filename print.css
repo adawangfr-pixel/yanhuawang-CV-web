@@ -293,6 +293,32 @@
   }
 
 
+  /* MIAGE projects: indented side block, set apart from the degree itself */
+  .module-divider + .research-details,
+  .module-divider ~ .skills {
+    margin-left: 20pt;
+    padding-left: 8pt;
+    border-left: 1pt solid #999;
+    font-size: 9pt;
+  }
+
+  .module-divider + .research-details {
+    margin-top: 3pt;
+  }
+
+  .module-divider ~ .skills {
+    padding-top: 2pt;
+  }
+
+  .module-divider + .research-details > .research-entry:first-child {
+    margin-top: 0;
+  }
+
+  .module-divider + .research-details ul {
+    padding-left: 12pt;
+  }
+
+
   /* ---------- Selected works ---------- */
 
   .independent .timeline-date,
